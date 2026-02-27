@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* HERO SECTION */
+.hero {
+    height: 70vh;
+    width: 98%;
+    margin: 40px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: url("Spa1.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Dark overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Content above overlay */
+.hero-content {
+    position: relative;
+    color: white;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 100px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: #e91e63;
+    color: white;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #c2185b;
+}
+/* SPA SERVICES */
+.spa-services {
+    background-color: #4a1f2a;
+    padding: 70px 80px;
+    color: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin-left: 10px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 50px;
+}
+
+/* Layout */
+.spa-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+.spa-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-item {
+    margin-bottom: 50px;
+}
+
+.service-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    font-family: 400;
+}
+
+.service-item p {
+    font-size: 14px;
+    color: green;
+    margin-bottom: 12px;
+}
+
+.service-item button {
+    background-color: #ffffff;
+    color: #ff4d7a;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    
+}
+.spa-row img {
+    width: 25%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ========================= */
+/* AMBIENCE SECTION */
+/* ========================= */
+
+.ambience {
+   background-color: #4a1f2a;
+    padding: 40px 60px;
+    color: #ffffff;
+}
+
+.ambience-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.ambience-text {
+    max-width: 1300px;
+    font-size: 16px;
+    color: #ffffff;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Image Layout */
+.ambience-images {
+    display: flex;
+    gap: 40px;
+}
+
+.ambience-images img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+   
+}
+/* REVIEWS */
+.reviews-section,
+.appointment-section {
+    background-color: #4a1f2a;
+    color: #fff;
+    padding: 60px 0;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+/* Ratings Section */
+.reviews-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.rating-summary {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.rating-score h1 {
+    font-size: 48px;
+    color: #fff;
+}
+
+.stars {
+    color: #00ff66;
+    margin: 5px 0;
+    font-size: 22px;
+}
+
+.rating-score p {
+    color: #ccc;
+}
+
+.rating-bars {
+    width: 350px;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;   /* space between elements */
+    margin-bottom: 10px;
+}
+
+.bar span:first-child {
+    width: 20px;   /* rating number width */
+}
+
+.bar span:last-child {
+    width: 40px;   /* percentage width */
+    text-align: right;
+    color: #138940;   /* same green as stars */
+    font-weight: 600;
+}
+.progress {
+    width: 300px;   /* fixed equal width */
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background-color: #00ff66;
+}
+
+/* Individual Reviews */
+.review {
+    margin-bottom: 25px;
+}
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.review-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Review Text */
+.review p {
+    font-size: 14px;
+    color: #ddd;
+    margin-left: 57px; /* aligns text under name */
+    max-width: 700px;
+}
+
+.review h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.review p {
+    font-size: 14px;
+    color: #ddd;
+    max-width: 700px;
+}
+
+/* Appointment Section */
+.center {
+    text-align: center;
+}
+
+.appointment-section h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.appointment-section p {
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 18px 28px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+    font-size: 22px;
+}
+
+.primary {
+    background-color: #ff2e6d;
+    color: #fff;
+}
+
+.primary:hover {
+    background-color: #ff4f85;
+}
+
+.secondary {
+    background-color: #fff;
+    color: #4a1f2a;
+}
+
+.secondary:hover {
+    background-color: #f3f3f3;
+}
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+.btn-primary,
+.btn-secondary
+ {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+/* ================================= */
+/* 📱 Tablets (max-width: 992px) */
+/* ================================= */
+@media (max-width: 992px) {
+
+    /* Navigation */
+    .nav-menu {
+        gap: 40px;
+        margin-right: 20px;
+    }
+
+    .nav-menu a {
+        font-size: 18px;
+    }
+
+    /* Hero */
+    .hero {
+        height: 60vh;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-top: 60px;
+    }
+
+    /* Spa rows stack better */
+    .spa-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .spa-row img {
+        width: 100%;
+        height: 220px;
+    }
+
+    /* Ambience */
+    .ambience-images {
+        flex-direction: column;
+    }
+
+    .ambience-images img {
+        width: 100%;
+        height: 250px;
+    }
+
+    /* Rating section */
+    .rating-summary {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .rating-bars {
+        width: 100%;
+    }
+
+    .progress {
+        width: 100%;
+    }
+}
+
+
+/* ================================= */
+/* 📱 Mobile (max-width: 768px) */
+/* ================================= */
+@media (max-width: 768px) {
+
+    /* Header stacks */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        margin: 0;
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        margin-top: 20px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        padding: 14px 25px;
+        font-size: 18px;
+    }
+
+    /* Spa section padding */
+    .spa-services {
+        padding: 50px 20px;
+    }
+
+    .ambience {
+        padding: 40px 20px;
+    }
+
+    /* Reviews */
+    .container {
+        width: 90%;
+    }
+
+    .rating-score h1 {
+        font-size: 36px;
+    }
+
+    .review p {
+        margin-left: 0;
+    }
+
+    /* Appointment buttons stack */
+    .buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        font-size: 18px;
+        padding: 14px 22px;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+/* ================================= */
+/* 📱 Small Mobile (max-width: 480px) */
+/* ================================= */
+@media (max-width: 480px) {
+
+    .nav-menu a {
+        font-size: 16px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .section-title,
+    .ambience-title {
+        font-size: 18px;
+    }
+
+    .service-item h3 {
+        font-size: 15px;
+    }
+
+    .service-item p {
+        font-size: 13px;
+    }
+
+    .review h4 {
+        font-size: 14px;
+    }
+
+    .footer-copy {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html" class="active">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+       <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Relaxing Spa Services</h1>
+        <p>
+            Indulge in our serene  spa treatments designed to rejuvunate your mind and body.Experience tranquility and
+            emerge refreshed
+        </p>
+
+        <div class="hero-buttons">
+            <a href="Booking.html" class="btn-primary">Book Appointment</a>
+        </div>
+    </div>
+</section>
+
+<!-- SPA SERVICES -->
+ <section class="spa-services">
+    <div class="container">
+
+        <h2 class="section-title">Our Spa Services</h2>
+
+        <div class="spa-wrapper">
+
+    <div class="spa-row">
+        <div class="service-item">
+            <h3>Body Massage</h3>
+            <p>60 mins | $80</p>
+            <button>Book Now</button>
+        </div>
+        <img src="spa2.jpg" alt="">
+    </div>
+
+    <div class="spa-row">
+        <div class="service-item">
+            <h3>Head Massage</h3>
+            <p>30 mins | $40</p>
+            <button>Book Now</button>
+        </div>
+        <img src="spa3.jpg" alt="">
+    </div>
+
+    <div class="spa-row">
+        <div class="service-item">
+            <h3>Aroma Therapy</h3>
+            <p>75 mins | $100</p>
+            <button>Book Now</button>
+        </div>
+        <img src="spa4.jpg" alt="">
+    </div>
+
+    <div class="spa-row">
+        <div class="service-item">
+            <h3>Hot Oil Massage</h3>
+            <p>90 mins | $120</p>
+            <button>Book Now</button>
+        </div>
+        <img src="spa5.jpg" alt="">
+    </div>
+
+</div>
+
+    </div>
+</section>
+
+<!-- AMBIENCE -->
+<section class="ambience">
+    <div class="container">
+
+        <h2 class="ambience-title">Our Ambience</h2>
+
+        <p class="ambience-text">
+            At Serene Salon, we prioritize your comfort and well-being. Our spa environment is 
+            designed to be a sanctuary of peace, with soft lighting, calming music, and a serene 
+            atmosphere. We maintain the highest standards of hygiene to ensure a safe and 
+            relaxing experience for every client.
+        </p>
+
+        <div class="ambience-images">
+            <img src="ambience1.jpg" alt="Spa Interior">
+            <img src="ambience2.jpg" alt="Spa Products">
+        </div>
+
+    </div>
+</section>
+
+ <!-- Ratings & Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2>Ratings & Reviews</h2>
+
+            <div class="rating-summary">
+                <div class="rating-score">
+                    <h1>4.8</h1>
+                    <div class="stars">★★★★★</div>
+                    <p>125 reviews</p>
+                </div>
+
+                <div class="rating-bars">
+                    <div class="bar">
+                        <span>5</span>
+                        <div class="progress"><div style="width:80%"></div></div>
+                        <span>80%</span>
+                    </div>
+                    <div class="bar">
+                        <span>4</span>
+                        <div class="progress"><div style="width:15%"></div></div>
+                        <span>15%</span>
+                    </div>
+                    <div class="bar">
+                        <span>3</span>
+                        <div class="progress"><div style="width:3%"></div></div>
+                        <span>3%</span>
+                    </div>
+                    <div class="bar">
+                        <span>2</span>
+                        <div class="progress"><div style="width:1%"></div></div>
+                        <span>1%</span>
+                    </div>
+                    <div class="bar">
+                        <span>1</span>
+                        <div class="progress"><div style="width:1%"></div></div>
+                        <span>1%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Individual Reviews -->
+<div class="review">
+    <div class="review-header">
+        <img src="sophia.jpg" alt="Sophia">
+        <div>
+            <h4>Sophia Bennett</h4>
+            <div class="stars">★★★★★</div>
+        </div>
+    </div>
+    <p>The body massage was incredibly relaxing. The therapist was skilled, and the atmosphere was perfect for unwinding. I felt completely refreshed afterward.</p>
+</div>
+
+<div class="review">
+    <div class="review-header">
+        <img src="olivia.jpg" alt="Olivia">
+        <div>
+            <h4>Olivia Carter</h4>
+            <div class="stars">★★★★☆</div>
+        </div>
+    </div>
+    <p>The head massage was good, but the room could have been a bit quieter. Overall, a pleasant experience.</p>
+</div>
+
+<div class="review">
+    <div class="review-header">
+        <img src="makeup2.jpg" alt="Isabella">
+        <div>
+            <h4>Isabella Davis</h4>
+            <div class="stars">★★★★★</div>
+        </div>
+    </div>
+    <p>The aromatherapy session was amazing! The scents were soothing, and I left feeling completely rejuvenated. Highly recommend!</p>
+</div>
+    </section>
+
+
+    <!-- Book Appointment Section -->
+    <section class="appointment-section">
+        <div class="container center">
+            <h2>Book Your Perfect Salon Appointment</h2>
+            <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+            <div class="buttons">
+                <a href="Booking.html" class="btn primary">Book Appointment</a>
+                <a href="Membership.html" class="btn secondary">Get Membership</a>
+            </div>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>

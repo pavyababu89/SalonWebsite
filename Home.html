@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Font */
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;  
+}
+
+/* Header Styling */
+.salon-header {
+    background-color: #4a1f2a;          /* dark maroon */
+    border: 3px solid #e8306e;          /* pink border */
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+/* Container */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+/* Header Logo */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    height: 45px;      /* adjust size if needed */
+    width: auto;
+    object-fit: contain;
+}
+/* Navigation */
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;   /* pushes menu near login */
+    margin-right: 70px;  /* small space before Login button */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+/* Active link underline */
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+
+/* Login Button */
+.login-btn {
+    background-color: #ff2f6d;
+    color: #ffffff;
+    border: none;
+    padding: 18px 50px;
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+/* HERO SECTION */
+/* Hero Section */
+.hero-section {
+    margin: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    height: 500px;
+    
+    /* Background Image */
+    background: url("hero.webp") center/cover no-repeat;
+}
+
+/* Dark overlay for text visibility */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    margin-top: 70px;
+}
+
+/* Heading */
+.hero-content h1 {
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Subtitle */
+.hero-content p {
+    color: #f0f0f0;
+    font-size: 16px;
+    max-width: 750px;
+    margin-bottom: 40px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Buttons container */
+.hero-buttons {
+    display: flex;
+    gap: 30px;
+}
+
+/* Primary button */
+.btn-primary {
+    background: #ff2f6d;
+    color: #fff;
+    border: none;
+    padding: 18px 50px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+/* Outline button */
+.btn-outline {
+    background: #ffffff;
+    color: #ff2f6d;
+    border: 2px solid #ff2f6d;
+    padding: 16px 45px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+/* Hover effects */
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-outline:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* OUR SERVICES */
+/* Services Section */
+.services-section {
+    background: #4a1f2a;
+    padding: 40px 20px 60px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Title */
+.services-title {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 30px;
+    margin-left: 10px;
+}
+
+/* Container */
+.services-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Card */
+/* Card */
+.service-card {
+    width: 240px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    
+}
+
+/* Image wrapper */
+.service-img {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Image */
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Text */
+.service-card p {
+    color: #ffffff;
+    margin-top: 12px;
+    font-size: 18px;
+    transition: transform 0.3s ease, font-weight 0.3s ease;
+}
+
+/* Hover Effects */
+.service-card:hover img {
+    transform: scale(1.08);
+}
+
+.service-card:hover p {
+    transform: scale(1.08);   /* zoom text */
+    font-weight: 700;         /* bold text */
+}
+/* Why Choose Us Section */
+.why-section {
+    background: #4a1f2a;
+    padding: 50px 20px 70px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Title */
+.why-title {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 40px;
+    margin-left: 10px;
+}
+
+/* Container */
+.why-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Card */
+.why-card {
+    background: #e9e5e7;
+    width: 220px;
+    padding: 22px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-left: 50px;
+}
+.why-card p{
+    color: #4a1f2a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Hover Effect */
+.why-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+/* Icon style */
+.why-icon {
+    width: 28px;
+    height: 28px;
+    color: #000;        /* black icon */
+    margin-bottom: 12px;
+}
+.why-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+/* TESTIMONIALS */
+/* Section */
+.testimonial-section {
+    background: #4a1f2a;
+    padding: 40px 20px 60px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Title */
+.testimonial-title {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Card */
+.testimonial-card {
+    background: #e9e5e7;
+    border-radius: 20px;
+    padding: 25px 30px;
+    max-width: 100%;
+    margin-left: 30px;
+}
+
+/* Header */
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* Profile Image */
+.user-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Name */
+.user-name {
+    margin: 0;
+    font-size: 18px;
+    color: #2d1a1f;
+}
+
+/* Time */
+.user-time {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: #a15c6b;
+}
+
+/* Stars */
+.stars {
+    color: #ff2f6d;
+    font-size: 20px;
+    margin: 8px 0 12px;
+}
+
+/* Review text */
+.testimonial-text {
+    font-size: 16px;
+    color: #3a2a2f;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* Feedback */
+.feedback {
+    display: flex;
+    gap: 25px;
+    color: #7a4b58;
+    font-size: 15px;
+}
+
+.feedback i {
+    width: 18px;
+    height: 18px;
+    margin-right: 5px;
+}
+/* CTA Section */
+.cta-section {
+    background: #4a1f2a;
+    font-family: 'Epilogue', sans-serif;
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+/* Top Image */
+.cta-image {
+    margin: 0 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-left: 30px;
+}
+
+.cta-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Content */
+.cta-content {
+    padding: 40px 20px 0;
+}
+
+.cta-content h2 {
+    color: #ffffff;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.cta-content p {
+    color: #e0d6d9;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Primary Button */
+.cta-btn-primary {
+    background: #ff2f6d;
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+/* Outline Button */
+.cta-btn-outline {
+    background: #ffffff;
+    color: #ff2f6d;
+    border: 2px solid #ff2f6d;
+    padding: 12px 34px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+/* Hover Effects */
+.cta-btn-primary:hover {
+    opacity: 0.9;
+}
+
+.cta-btn-outline:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* LOGIN OVERLAY */
+/* Overlay background */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none; /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup box */
+.login-box {
+    background: #d9869b;
+    padding: 60px 50px;
+    border-radius: 15px;
+    text-align: center;
+    width: 520px;
+    min-height: 420px;  
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Logo */
+.login-logo img {
+    width: 150px;
+    margin-bottom: 5px;
+}
+
+.login-logo p {
+    color: #e91e63;
+    font-weight: 600;
+}
+
+/* Heading */
+.login-box h2 {
+    margin: 20px 0 10px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    font-family: 'Playfair Display', sans-serif;
+}
+
+.sub-text {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* Input */
+.login-form {
+    width: 100%;
+    max-width: 420px;   /* controls overall width */
+    margin: 0 auto;
+}
+.phone-input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid #e91e63;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 20px;
+    box-sizing: border-box; 
+    cursor: pointer;  
+}
+
+/* Button */
+.continue-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #e91e63;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.continue-btn:hover {
+    background: #d81b60;
+}
+/* OTP SCREEN */
+/* OTP Container */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.otp-input {
+    width: 55px;
+    height: 55px;
+    text-align: center;
+    font-size: 22px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Profile Image */
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+/* Logout Button */
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+.service-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+a{
+    text-decoration: none;
+}
+/* =======================================
+   RESPONSIVE DESIGN
+======================================= */
+
+/* ---------- Tablets (1024px) ---------- */
+@media (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 40px;
+        margin-right: 30px;
+    }
+
+    .services-container {
+        justify-content: center;
+    }
+
+    .why-container {
+        justify-content: center;
+    }
+
+    .why-card {
+        margin-left: 0;
+    }
+
+    .login-box {
+        width: 90%;
+    }
+}
+
+
+/* ---------- Mobile (768px) ---------- */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 25px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Hero */
+    .hero-section {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .hero-content {
+        margin-top: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        max-width: 100%;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Services */
+    .services-container {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .service-card {
+        width: 90%;
+        max-width: 280px;
+    }
+
+    /* Why Section */
+    .why-container {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .why-card {
+        width: 90%;
+        margin-left: 0;
+    }
+
+    /* Testimonial */
+    .testimonial-card {
+        margin-left: 0;
+    }
+
+    /* CTA */
+    .cta-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cta-btn-primary,
+    .cta-btn-outline {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-line {
+        margin-top: 50px;
+    }
+
+    /* Login Popup */
+    .login-box {
+        width: 95%;
+        padding: 40px 25px;
+    }
+
+    .otp-input {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+
+/* ---------- Small Mobile (480px) ---------- */
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .services-title,
+    .why-title,
+    .testimonial-title {
+        font-size: 20px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .login-btn {
+        padding: 12px 30px;
+        font-size: 18px;
+    }
+
+    .cta-content h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+    <div class="header-container">
+        <div class="logo">
+    <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+        </div>
+
+        <nav class="nav-menu">
+            <a href="Home.html" class="active">Home</a>
+            <a href="Services.html">Services</a>
+            <a href="Membership.html">Membership</a>
+        </nav>
+
+       <div id="authArea">
+            <button class="login-btn" onclick="openLogin()">Login</button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+ <section class="hero-section">
+    <div class="hero-content">
+        <h1>Book Your Perfect Salon Appointment</h1>
+        <p>
+            Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="Booking.html" class="btn-primary">Book Appointment</a>
+            <a href="Membership.html" class="btn-outline">Get Membership</a>
+        </div>
+    </div>
+</section>
+
+<!-- OUR SERVICES -->
+ <section class="services-section">
+    <h2 class="services-title">Our Services</h2>
+
+    <div class="services-container">
+
+       <a href="Haircuthome.html" class="service-link">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="service1.jpg" alt="Hair">
+                </div>
+                <p>Hair</p>
+            </div>
+</a>
+
+        <a href="Facial.html" class="service-link">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="service2.jpg" alt="Facial">
+                </div>
+                <p>Facial</p>
+            </div>
+</a>
+
+        <a href="Spa.html" class="service-link">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="service3.jpg" alt="spa">
+                </div>
+                <p>Spa</p>
+            </div>
+</a>
+
+        <a href="Makeup.html" class="service-link">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="service4.jpg" alt="makeup">
+                </div>
+                <p>Makeup</p>
+            </div>
+</a>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+ <section class="why-section">
+    <h2 class="why-title">Why Choose Us</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <i data-lucide="scissors" class="why-icon"></i>
+            <h3>Expert Stylists</h3>
+            <p>
+                Our team of highly skilled stylists are passionate about creating stunning looks tailored to your individual style.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <i data-lucide="dollar-sign" class="why-icon"></i>
+            <h3>Affordable Pricing</h3>
+            <p>
+                We offer competitive pricing without compromising on quality, ensuring you receive exceptional value.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <i data-lucide="shield-check" class="why-icon"></i>
+            <h3>Hygienic</h3>
+            <p>
+                We maintain the highest standards of cleanliness and hygiene to ensure a safe and comfortable experience.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <i data-lucide="calendar" class="why-icon"></i>
+            <h3>Easy Booking</h3>
+            <p>
+                Our user-friendly online booking system makes it easy to schedule your appointments at your convenience.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TESTMONIALS -->
+ <section class="testimonial-section">
+    <h2 class="testimonial-title">Testimonials</h2>
+
+    <div class="testimonial-card">
+
+        <!-- Header -->
+        <div class="testimonial-header">
+            <img src="test1.jpg" alt="User" class="user-img">
+
+            <div>
+                <h3 class="user-name">Sophia Bennett</h3>
+                <p class="user-time">2 months ago</p>
+            </div>
+        </div>
+
+        <!-- Stars -->
+        <div class="stars">
+            ★ ★ ★ ★ ★
+        </div>
+
+        <!-- Review Text -->
+        <p class="testimonial-text">
+            I had an amazing experience at Luxe Salon! The staff was incredibly friendly and professional, and I absolutely loved my new haircut. I highly recommend this salon to anyone looking for top-notch service and a stylish, modern look.
+        </p>
+
+        <!-- Like / Dislike -->
+        <div class="feedback">
+            <span><i data-lucide="thumbs-up"></i> 10</span>
+            <span><i data-lucide="thumbs-down"></i> 1</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+ <section class="cta-section">
+
+    <!-- Top Image -->
+    <div class="cta-image">
+        <img src="salon1.jpg" alt="Salon">
+    </div>
+
+    <!-- Content -->
+    <div class="cta-content">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>
+            Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.
+        </p>
+
+        <div class="cta-buttons">
+            <a href="Booking.html" class="cta-btn-primary">Book Appointment</a>
+            <a href="Membership.html" class="cta-btn-outline">Get Membership</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <!-- STEP 1: PHONE LOGIN SCREEN -->
+    <div id="phoneScreen">
+
+        <div class="login-logo">
+            <img src="logo.png" alt="Luxe Salon Logo">
+        </div>
+
+        <h2>Login or Sign Up</h2>
+
+        <div class="login-form">
+            <input type="text" placeholder="Enter Your Phone Number"
+                id="phoneInput" class="phone-input">
+
+            <button class="continue-btn" onclick="showOtpScreen()">
+                Continue
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- STEP 2: OTP SCREEN (Hidden Initially) -->
+    <div id="otpScreen" style="display:none;">
+
+        <div class="login-logo">
+            <img src="logo.png" alt="Luxe Salon Logo">
+        </div>
+
+        <h2>OTP VERIFICATION</h2>
+
+        <p class="sub-text">
+            We have sent a verification code to <br>
+            <span id="displayPhone"></span>
+        </p>
+
+        <div class="otp-container">
+            <input type="text" maxlength="1" class="otp-input">
+            <input type="text" maxlength="1" class="otp-input">
+            <input type="text" maxlength="1" class="otp-input">
+            <input type="text" maxlength="1" class="otp-input">
+        </div>
+
+       <button class="continue-btn" onclick="loginSuccess()">Login</button>
+    </div>
+
+</div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+/* ===============================
+   LUCIDE ICONS
+=================================*/
+lucide.createIcons();
+
+/* ===============================
+   LOGIN OVERLAY OPEN / CLOSE
+=================================*/
+function openLogin() {
+    document.getElementById("loginOverlay").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginOverlay").style.display = "none";
+
+    document.getElementById("phoneScreen").style.display = "block";
+    document.getElementById("otpScreen").style.display = "none";
+}
+
+/* ===============================
+   PHONE INPUT DEFAULT VALUE
+=================================*/
+const phoneInput = document.getElementById("phoneInput");
+
+phoneInput.addEventListener("focus", function () {
+    if (phoneInput.value === "") {
+        phoneInput.value = "+1 (555) 123-4567";
+    }
+});
+
+/* ===============================
+   SHOW OTP SCREEN
+=================================*/
+function showOtpScreen() {
+
+    const phone = phoneInput.value;
+
+    if (phone.trim() === "") {
+        alert("Please enter phone number");
+        return;
+    }
+
+    document.getElementById("displayPhone").innerText = phone;
+
+    document.getElementById("phoneScreen").style.display = "none";
+    document.getElementById("otpScreen").style.display = "block";
+}
+
+/* ===============================
+   OTP AUTO FILL 2563
+=================================*/
+const otpInputs = document.querySelectorAll(".otp-input");
+
+otpInputs.forEach((input) => {
+    input.addEventListener("click", function () {
+
+        const otp = "2563";
+
+        otpInputs.forEach((box, index) => {
+            box.value = otp[index];
+        });
+
+        otpInputs[3].focus(); // move cursor to last box
+    });
+});
+/* ===============================
+   LOGIN SUCCESS
+=================================*/
+function loginSuccess() {
+
+    closeLogin();
+
+    const authArea = document.getElementById("authArea");
+
+    authArea.innerHTML = `
+        <div class="user-area">
+            <img src="user.jpg"
+                 alt="Profile"
+                 class="profile-img">
+
+            <button class="logout-btn"
+                    onclick="logout()">
+                Logout
+            </button>
+        </div>
+    `;
+}
+/* ===============================
+   LOGOUT
+=================================*/
+function logout() {
+
+    const authArea = document.getElementById("authArea");
+
+    authArea.innerHTML = `
+        <button class="login-btn"
+                onclick="openLogin()">
+            Login
+        </button>
+    `;
+}
+</script>
+</body>
+</html>

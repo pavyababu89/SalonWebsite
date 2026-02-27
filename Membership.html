@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* HERO SECTION */
+.membership-hero {
+    position: relative;
+    width: 95%;
+    height: 70vh;
+    margin: 40px auto;
+    border-radius: 25px;
+    overflow: hidden;
+    background: url("member.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Dark overlay */
+.membership-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Content */
+.membership-content {
+    position: relative;
+    color: white;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.membership-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 200px;
+}
+
+.membership-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    opacity: 0.95;
+}
+
+/* Button */
+.membership-btn {
+    background: #e91e63;
+    color: white;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.membership-btn:hover {
+    background: #c2185b;
+    transform: scale(1.05);
+}
+/* MEMBERSHIP PLANS */
+.plans-section {
+    background-color: #4a1f2a;
+   padding: 35px 5% 30px; 
+}
+
+.plans-title {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.plans-container {
+    display: flex;
+    justify-content: space-between;  /* spreads evenly */
+    align-items: stretch;
+    gap: 20px;   /* reduce gap */
+    flex-wrap: nowrap;  /* prevent next row */
+}
+
+/* Card Base */
+.plan-card {
+    background: #4a1f2a;
+    padding: 10px 35px;   /* reduced height */
+    border-radius: 20px;
+    width: 32%;         /* increased width */
+    position: relative;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Colored Borders */
+.plan-card.silver {
+    border: 2px solid #00c3ff;
+    box-shadow: 0 0 20px rgba(0,195,255,0.4);
+}
+
+.plan-card.gold {
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 20px rgba(0,255,102,0.4);
+}
+
+.plan-card.platinum {
+    border: 2px solid #b400ff;
+    box-shadow: 0 0 20px rgba(180,0,255,0.4);
+}
+
+/* Price */
+.plan-card h1 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.plan-card h1 span {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/* Button */
+.plan-btn {
+    display: block;              /* Change from inline-block */
+    width: 90%;
+    padding: 14px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border: 1px solid #ff2f6d;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;          /* Add this */
+    text-decoration: none;       /* Important */
+}
+
+.plan-btn:hover {
+    background: #ff2f6d;
+}
+
+/* List */
+.plan-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.plan-card ul li {
+    margin-bottom: 12px;
+    padding-left: 22px;
+    position: relative;
+    font-size: 13px;
+}
+
+/* Check Icon */
+.plan-card ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #ffffff;
+}
+
+/* Popular Badge */
+.popular-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ff2f6d;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+/* COMPARISON */
+.comparison-section {
+    background-color: #4a1f2a;
+    padding: 20px 5% 60px;
+}
+
+.comparison-title {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.comparison-table {
+    border: 1px solid #f8c8dc;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header Row */
+.comparison-table thead {
+    background: #e91e63;
+}
+
+.comparison-table thead th {
+    color: white;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Body Rows */
+.comparison-table tbody td {
+    padding: 22px 18px;
+    color: #c7687d;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 14px;
+}
+
+.comparison-table tbody td:first-child {
+    color: #ffffff;
+    font-weight: 500;   /* optional - makes it slightly stronger */
+}
+
+/* MEMBERSHIP */
+.membership-works,
+.faq-section{
+    width:100%;
+    padding:10px 80px 60px;   /* spacing inside */
+    background:#4a1f2a;
+    color:white;
+    box-sizing:border-box;
+}
+/* Headings */
+.membership-works h2,
+.faq-section h2{
+    margin-bottom:30px;
+    font-weight:600;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+/* Steps */
+.steps{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+.step{
+    display:flex;
+    align-items:center;   /* keeps heading aligned with icon */
+    gap:18px;
+}
+
+.icon-line{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:1px;   /* small adjustment to align with heading */
+}
+
+.icon-line i{
+    width:22px;
+    height:22px;
+    stroke:white;
+}
+
+.vertical-line{
+    width:2px;
+    height:40px;
+    background:rgba(255,255,255,0.4);
+    margin-top:8px;
+}
+
+.step-content h4{
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.step-content p{
+    opacity:0.8;
+    font-size:14px;
+}
+
+/* FAQ */
+.faq-item{
+    margin-bottom:18px;
+}
+
+.faq-box{
+    border:1px solid rgba(255,255,255,0.4);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-bottom:18px;
+    cursor:pointer;
+}
+
+/* QUESTION */
+.faq-question{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:500;
+    position:relative;   /* important for arrow */
+    padding-right:25px;
+}
+
+/* Arrow */
+.faq-question::after{
+    content:"▼";
+    position:absolute;
+    right:0;
+    font-size:12px;
+    transition:0.3s;
+}
+
+/* ANSWER */
+.faq-answer{
+    display:none;
+    margin-top:12px;
+    font-size:14px;
+    color:#f3c1c1;
+}
+
+/* Show answer when active */
+.faq-box.active .faq-answer{
+    display:block;
+}
+
+/* Rotate arrow when open */
+.faq-box.active .faq-question::after{
+    transform:rotate(180deg);
+}
+
+/* ================= TESTIMONIAL SECTION ================= */
+
+.testimonial-section{
+    background:#4a1f2a;
+    padding:10px 80px 60px;
+    color:white;
+}
+
+.testimonial-title{
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+/* Review Cards */
+.testimonial-box{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+}
+
+.review-card h4{
+    margin:0;
+    font-weight:600;
+}
+
+.review-time{
+    font-size:12px;
+    opacity:0.6;
+}
+
+.stars{
+    color:#ff2f6d;
+    margin:10px 0;
+    font-size:18px;
+}
+
+.review-card p{
+    font-size:16px;
+    line-height:1.6;
+    opacity:0.9;
+    max-width:900px;
+    white-space: normal;
+}
+
+.review-actions{
+    margin-top:12px;
+    font-size:13px;
+    opacity:0.6;
+    display:flex;
+    gap:20px;
+}
+
+/* CTA */
+.testimonial-cta{
+    text-align:center;
+    margin-top:80px;
+}
+
+.testimonial-cta h2{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.cta-btn{
+    background:white;
+    border: 4px solid #e8306e;
+    color:#ff2f6d;
+    padding:14px 40px;
+    border:none;
+    border-radius:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+    font-size: 20px;
+}
+
+.cta-btn:hover{
+    background:#ff2f6d;
+    color:white;
+}
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* =======================================
+   RESPONSIVE DESIGN – MEMBERSHIP PAGE
+======================================= */
+
+/* -------- Tablet (max-width: 1024px) -------- */
+@media (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 40px;
+        margin-right: 20px;
+    }
+
+    .plans-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .plan-card {
+        width: 45%;
+        margin-bottom: 30px;
+    }
+
+    .membership-works,
+    .faq-section,
+    .testimonial-section {
+        padding: 40px 40px;
+    }
+
+    .review-card p {
+        max-width: 100%;
+    }
+
+    .comparison-table {
+        overflow-x: auto;
+    }
+}
+
+
+/* -------- Mobile (max-width: 768px) -------- */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 25px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Hero */
+    .membership-hero {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .membership-content h1 {
+        font-size: 30px;
+        margin-top: 0;
+    }
+
+    .membership-content p {
+        font-size: 14px;
+    }
+
+    /* Plans */
+    .plans-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .plan-card {
+        width: 90%;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+        overflow-x: auto;
+    }
+
+    .comparison-table table {
+        min-width: 600px;
+    }
+
+    /* Steps */
+    .membership-works {
+        padding: 40px 25px;
+    }
+
+    .step {
+        align-items: flex-start;
+    }
+
+    /* FAQ */
+    .faq-section {
+        padding: 40px 25px;
+    }
+
+    /* Testimonials */
+    .testimonial-section {
+        padding: 40px 25px;
+    }
+
+    .testimonial-cta h2 {
+        font-size: 22px;
+    }
+
+    .cta-btn {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-line {
+        margin-top: 50px;
+    }
+}
+
+
+/* -------- Small Mobile (480px) -------- */
+@media (max-width: 480px) {
+
+    .membership-content h1 {
+        font-size: 24px;
+    }
+
+    .plans-title,
+    .comparison-title,
+    .testimonial-title,
+    .membership-works h2,
+    .faq-section h2 {
+        font-size: 18px;
+    }
+
+    .plan-card h1 {
+        font-size: 32px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html" class="active">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+       <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<!-- HERO SECTION -->
+ <section class="membership-hero">
+    <div class="membership-overlay"></div>
+
+    <div class="membership-content">
+        <h1>Become a Salon Member & Save More</h1>
+        <p>
+            Unlock exclusive benefits, significant discounts on all services, 
+            and priority booking. Elevate your salon experience with our membership plans.
+        </p>
+        <button class="membership-btn">Join Membership</button>
+    </div>
+</section>
+
+<!-- MEMBERSHIP PLANS -->
+ <section class="plans-section">
+    <h2 class="plans-title">Membership Plans</h2>
+
+    <div class="plans-container">
+
+        <!-- Silver Plan -->
+        <div class="plan-card silver">
+            <h3>Silver Plan - Monthly</h3>
+            <h1>$49 <span>/month</span></h1>
+
+            <a href="Checkout.html" class="plan-btn">Select Plan</a>
+
+            <ul>
+                <li>10% off all services</li>
+                <li>1 free add-on service per month</li>
+                <li>Priority booking</li>
+            </ul>
+        </div>
+
+        <!-- Gold Plan -->
+        <div class="plan-card gold">
+            <div class="popular-badge">Most Popular</div>
+
+            <h3>Gold Plan - Quarterly</h3>
+            <h1>$129 <span>/quarter</span></h1>
+
+           <a href="Checkout.html" class="plan-btn">Select Plan</a>
+
+            <ul>
+                <li>15% off all services</li>
+                <li>2 free add-on services per quarter</li>
+                <li>Priority booking</li>
+            </ul>
+        </div>
+
+        <!-- Platinum Plan -->
+        <div class="plan-card platinum">
+            <h3>Platinum Plan - Yearly</h3>
+            <h1>$399 <span>/year</span></h1>
+
+            <a href="Checkout.html" class="plan-btn">Select Plan</a>
+
+            <ul>
+                <li>20% off all services</li>
+                <li>4 free add-on services per year</li>
+                <li>Priority booking</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- COMPARISON -->
+ <section class="comparison-section">
+    <h2 class="comparison-title">Plan Comparison</h2>
+
+    <div class="comparison-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Benefit</th>
+                    <th>Silver Plan</th>
+                    <th>Gold Plan</th>
+                    <th>Platinum Plan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Discount on Services</td>
+                    <td>10%</td>
+                    <td>15%</td>
+                    <td>20%</td>
+                </tr>
+
+                <tr>
+                    <td>Free Add-on Services</td>
+                    <td>1 per month</td>
+                    <td>2 per quarter</td>
+                    <td>4 per year</td>
+                </tr>
+
+                <tr>
+                    <td>Priority Booking</td>
+                    <td>Included</td>
+                    <td>Included</td>
+                    <td>Included</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- HOW MEMBERSHIP WORKS -->
+<section class="membership-works">
+
+    <h2>How Membership Works</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="icon-line">
+                <i data-lucide="mouse-pointer-click"></i>
+                <span class="vertical-line"></span>
+            </div>
+            <div class="step-content">
+                <h4>Choose Your Plan</h4>
+                <p>Select the membership plan that best suits your needs and preferences.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="icon-line">
+                <i data-lucide="credit-card"></i>
+                <span class="vertical-line"></span>
+            </div>
+            <div class="step-content">
+                <h4>Pay</h4>
+                <p>Complete the payment process to activate your membership.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="icon-line">
+                <i data-lucide="star"></i>
+            </div>
+            <div class="step-content">
+                <h4>Enjoy Benefits</h4>
+                <p>Start enjoying exclusive discounts, free add-ons, and priority booking.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+
+    <div class="faq-box">
+        <div class="faq-question">
+            How long is my membership valid?
+        </div>
+
+        <div class="faq-answer">
+            Your membership is valid for the duration of the selected plan: 
+            monthly, quarterly, or yearly. It automatically renews unless canceled.
+        </div>
+    </div>
+
+</div>
+
+    <div class="faq-item">
+    <div class="faq-box">
+        <div class="faq-question">
+            Can I cancel my membership?
+        </div>
+        <div class="faq-answer">
+            Yes, you can cancel anytime from your account settings.
+        </div>
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-box">
+        <div class="faq-question">
+            Do you offer refunds?
+        </div>
+        <div class="faq-answer">
+            Refunds are processed according to our refund policy.
+        </div>
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-box">
+        <div class="faq-question">
+            What are rules for using membership benefits?
+        </div>
+        <div class="faq-answer">
+            Membership benefits are subject to salon policy and availability.
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial-section">
+
+    <h2 class="testimonial-title">Member Testimonials</h2>
+
+    <div class="testimonial-box">
+
+        <!-- Review 1 -->
+        <div class="review-card">
+            <h4>Sophia Bennett</h4>
+            <span class="review-time">2 months ago</span>
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                “I love my Silver Plan! The discounts are fantastic, and I always get my 
+                preferred appointment times. It's a game-changer for regular salon visits.”
+            </p>
+
+            <div class="review-actions">
+                <span>👍 15</span>
+                <span>💬 2</span>
+            </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+            <h4>Olivia Carter</h4>
+            <span class="review-time">1 month ago</span>
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                “The Gold Plan is perfect for me. The quarterly free add-ons are a great 
+                bonus, and the priority booking ensures I never miss out on my favorite stylist.”
+            </p>
+
+            <div class="review-actions">
+                <span>👍 12</span>
+                <span>💬 1</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="testimonial-cta">
+        <h2>Start Saving Today</h2>
+        <button class="cta-btn">Get Membership</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+document.querySelectorAll(".faq-box").forEach(box => {
+    box.addEventListener("click", () => {
+        box.classList.toggle("active");
+    });
+});
+</script>
+</body>
+</html>

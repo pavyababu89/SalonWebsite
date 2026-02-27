@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* BOOKING SECTION */
+.booking-section {
+    background-color: #4a1f2a;
+    min-height: 100vh;
+    padding: 60px 80px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+.booking-container {
+    max-width: 900px;
+}
+
+.booking-container h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.booking-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.booking-row .left {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-row label {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+.booking-row select option {
+    font-size: 18px;
+    padding: 12px 16px;
+    line-height: 2.5;
+}
+.booking-row input,
+.booking-row select {
+    width: 420px;
+    height: 55px;
+    padding: 0 16px;   /* same padding for both */
+    border-radius: 10px;
+    border: none;
+    background-color: #e6e6e6;
+    font-size: 17px;
+    outline: none;
+    box-sizing: border-box;  /* VERY IMPORTANT */
+}
+.booking-row select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+.edit-btn {
+    background: transparent;
+    border: 1px solid #ff3b75;
+    color: #ffffff;
+    padding: 8px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.edit-btn:hover {
+    background-color: #ff3b75;
+    color: #fff;
+    transition: 0.3s ease;
+}
+.total-row {
+    display: flex;
+    justify-content: space-between;  /* left & right */
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.total-row h3 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.total-row span {
+    font-size: 20px;
+    font-weight: 600;
+}
+.payment-btn {
+    display: flex;
+    justify-content: center;   /* Centers button horizontally */
+    margin-top: 30px;
+}
+.payment-btn button {
+    background-color: #ff3b75;
+    border: none;
+    padding: 14px 60px;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.payment-btn button:hover {
+    background-color: #e63267;
+    transition: 0.3s ease;
+}
+/* CALENDAR CSS */
+.calendar-popup {
+    display: none;
+    position: absolute;
+    z-index: 999;
+    background-color: #e88faa;
+    border-radius: 16px;
+    padding: 20px;
+    width: 340px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    margin-top: 8px;
+}
+
+.calendar-popup.show {
+    display: block;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cal-header span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cal-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cal-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.cal-days-header span {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 6px;
+}
+
+.cal-days span {
+    color: #fff;
+    font-size: 15px;
+    padding: 8px 0;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.cal-days span:hover {
+    background-color: #d4607e;
+}
+
+.cal-days span.selected {
+    background-color: #c2185b;
+    font-weight: 700;
+}
+
+.cal-days span.empty {
+    cursor: default;
+}
+/* TIME PICKER */
+.time-popup {
+    display: none;
+    position: absolute;
+    z-index: 999;
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 420px;
+    max-height: 280px;
+    overflow-y: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    margin-top: 8px;
+}
+
+.time-popup.show {
+    display: block;
+}
+
+.time-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px 30px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.time-slot:last-child {
+    border-bottom: none;
+}
+
+.time-slot:hover {
+    background-color: #ffe0eb;
+}
+
+.time-slot.selected {
+    background-color: #ff3b75;
+    color: #ffffff;
+}
+
+.time-slot span.dash {
+    font-weight: 400;
+    color: #555;
+}
+
+.time-slot.selected span.dash {
+    color: #fff;
+}
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* -------- Tablets (max-width: 1024px) -------- */
+@media (max-width: 1024px) {
+
+    .booking-section {
+        padding: 50px 40px;
+    }
+
+    .booking-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .booking-row .left,
+    .booking-row input,
+    .booking-row select {
+        width: 100%;
+    }
+
+    .time-popup {
+        width: 100%;
+    }
+
+    .calendar-popup {
+        width: 100%;
+    }
+
+    .total-row {
+        max-width: 100%;
+    }
+}
+
+
+/* -------- Mobile (max-width: 768px) -------- */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 25px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Booking */
+    .booking-section {
+        padding: 40px 20px;
+    }
+
+    .booking-container h2 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .booking-row label {
+        font-size: 18px;
+    }
+
+    .booking-row input,
+    .booking-row select {
+        height: 50px;
+        font-size: 15px;
+    }
+
+    .edit-btn {
+        align-self: flex-end;
+    }
+
+    .total-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .payment-btn button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-line {
+        margin-top: 40px;
+    }
+}
+
+
+/* -------- Small Mobile (max-width: 480px) -------- */
+@media (max-width: 480px) {
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logout-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .booking-container h2 {
+        font-size: 20px;
+    }
+
+    .booking-row label {
+        font-size: 16px;
+    }
+
+    .calendar-popup {
+        padding: 15px;
+    }
+
+    .cal-days span {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .time-slot {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+        <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<section class="booking-section">
+    <div class="booking-container">
+        <h2>Your booking</h2>
+
+        <div class="booking-row">
+            <div class="left">
+                <label>Service</label>
+                <select>
+                    <option value="" disabled selected>Select</option>
+                    <option value="haircut">Haircut</option>
+                    <option value="skincare">Skin Care</option>
+                    <option value="spa">Spa</option>
+                    <option value="makeup">Make up</option>
+                </select>
+            </div>
+            <button class="edit-btn">Edit</button>
+        </div>
+
+        <div class="booking-row">
+            <div class="left">
+                <label>Stylist</label>
+                <input type="text" placeholder="Select Stylist" class="stylist-input" onclick="window.location.href='Stylist.html'" readonly style="cursor: pointer;">
+            </div>
+            <button class="edit-btn">Edit</button>
+        </div>
+
+        <div class="booking-row">
+            <div class="left">
+                <label>Date</label>
+                <input type="text" placeholder="Select date" class="date-input" readonly style="cursor: pointer;" onclick="toggleCalendar()">
+                    <div class="calendar-popup" id="calendarPopup"></div>
+            </div>
+            <button class="edit-btn">Edit</button>
+        </div>
+
+        <div class="booking-row">
+            <div class="left">
+                <label>Time</label>
+                <input type="text" placeholder="Select time" class="time-input" readonly style="cursor: pointer;" onclick="toggleTimeSlots()">
+                  <div class="time-popup" id="timePopup"></div>
+            </div>
+            <button class="edit-btn">Edit</button>
+        </div>
+
+        <div class="total-row">
+            <h3>Total</h3>
+            <span>$120</span>
+        </div>
+
+        <div class="payment-btn">
+           <button onclick="proceedToPayment()">Proceed to Payment</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+   window.addEventListener('load', function () {
+    const stylist = localStorage.getItem('selectedStylist');
+    if (stylist) {
+        document.querySelector('.stylist-input').value = stylist;
+        localStorage.removeItem('selectedStylist');
+    }
+});
+</script>
+<script>
+    const months = ["January","February","March","April","May","June",
+                    "July","August","September","October","November","December"];
+
+    let currentDate = new Date();
+    let currentMonth = currentDate.getMonth();
+    let currentYear = currentDate.getFullYear();
+    let selectedDay = null;
+
+    function toggleCalendar() {
+        const popup = document.getElementById('calendarPopup');
+        popup.classList.toggle('show');
+        if (popup.classList.contains('show')) renderCalendar();
+    }
+
+    function renderCalendar() {
+        const popup = document.getElementById('calendarPopup');
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        let html = `
+            <div class="cal-header">
+                <button onclick="changeMonth(-1)">&#8249;</button>
+                <span>${months[currentMonth]} ${currentYear}</span>
+                <button onclick="changeMonth(1)">&#8250;</button>
+            </div>
+            <div class="cal-days-header">
+                <span>S</span><span>M</span><span>T</span><span>W</span>
+                <span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="cal-days">`;
+
+        for (let i = 0; i < firstDay; i++) {
+            html += `<span class="empty"></span>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const isSelected = (d === selectedDay && currentMonth === new Date().getMonth() && currentYear === new Date().getFullYear()) ? 'selected' : '';
+            html += `<span class="${isSelected}" onclick="selectDate(${d})">${d}</span>`;
+        }
+
+        html += `</div>`;
+        popup.innerHTML = html;
+    }
+
+    function changeMonth(dir) {
+        currentMonth += dir;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        renderCalendar();
+    }
+
+    function selectDate(day) {
+        selectedDay = day;
+        const formatted = `${String(day).padStart(2,'0')} ${months[currentMonth]} ${currentYear}`;
+        document.querySelector('.date-input').value = formatted;
+        document.getElementById('calendarPopup').classList.remove('show');
+    }
+
+    // Close calendar if clicked outside
+    document.addEventListener('click', function(e) {
+        const popup = document.getElementById('calendarPopup');
+        const input = document.querySelector('.date-input');
+        if (!popup.contains(e.target) && e.target !== input) {
+            popup.classList.remove('show');
+        }
+    });
+</script>
+<script>
+    const timeSlots = [
+        "12.00 AM", "01.00 AM", "02.00 AM", "03.00 AM",
+        "04.00 AM", "05.00 AM", "06.00 AM", "07.00 AM",
+        "08.00 AM", "09.00 AM", "10.00 AM", "11.00 AM",
+        "12.00 PM", "01.00 PM", "02.00 PM", "03.00 PM",
+        "04.00 PM", "05.00 PM", "06.00 PM", "07.00 PM",
+        "08.00 PM", "09.00 PM", "10.00 PM", "11.00 PM"
+    ];
+
+    function toggleTimeSlots() {
+        const popup = document.getElementById('timePopup');
+        popup.classList.toggle('show');
+        if (popup.classList.contains('show')) renderTimeSlots();
+    }
+
+    function renderTimeSlots() {
+        const popup = document.getElementById('timePopup');
+        let html = '';
+
+        for (let i = 0; i < timeSlots.length; i++) {
+            const start = timeSlots[i];
+            const end = timeSlots[(i + 1) % timeSlots.length];
+            html += `
+                <div class="time-slot" onclick="selectTime('${start}', '${end}', this)">
+                    <span>${start}</span>
+                    <span class="dash">-</span>
+                    <span>${end}</span>
+                </div>`;
+        }
+
+        popup.innerHTML = html;
+    }
+
+    function selectTime(start, end, el) {
+        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        document.querySelector('.time-input').value = `${start} - ${end}`;
+        setTimeout(() => {
+            document.getElementById('timePopup').classList.remove('show');
+        }, 200);
+    }
+
+    // Close time popup if clicked outside
+    document.addEventListener('click', function(e) {
+        const popup = document.getElementById('timePopup');
+        const input = document.querySelector('.time-input');
+        if (popup && !popup.contains(e.target) && e.target !== input) {
+            popup.classList.remove('show');
+        }
+    });
+</script>
+<script>
+    function proceedToPayment() {
+        const service = document.querySelector('.booking-row select').value;
+        const stylist = document.querySelector('.stylist-input').value.trim();
+        const date = document.querySelector('.date-input').value.trim();
+        const time = document.querySelector('.time-input').value.trim();
+
+        if (!service) {
+            alert('Please select a Service!');
+            return;
+        }
+        if (!stylist) {
+            alert('Please select a Stylist!');
+            return;
+        }
+        if (!date) {
+            alert('Please select a Date!');
+            return;
+        }
+        if (!time) {
+            alert('Please select a Time!');
+            return;
+        }
+
+        // All filled — proceed
+        window.location.href = 'SecurePayment.html';
+    }
+</script>
+</body>
+</html>

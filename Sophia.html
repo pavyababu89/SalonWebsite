@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophia Bennet</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+    
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* PROFILE */
+/* ── Profile ── */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .profile img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff2f6d;
+        }
+
+        .profile-info h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            color: #ff2f6d;
+            margin-top: 4px;
+        }
+
+        /* ── Tab ── */
+        .tab {
+            border-bottom: 1px solid #a0566a;
+            margin-bottom: 35px;
+        }
+
+        .tab span {
+            display: inline-block;
+            padding-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            border-bottom: 2px solid #ffffff;
+            margin-bottom: -1px;
+        }
+        .content-wrapper {
+    padding-left: 70px;
+}
+
+        /* ── Booking Card ── */
+        .booking-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            max-width: 850px;
+        }
+
+        .booking-info {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .booking-id {
+            font-size: 13px;
+            color: #ff2f6d;
+            margin-bottom: 6px;
+        }
+
+        .booking-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .booking-meta {
+            font-size: 13px;
+            color: #c9a0ad;
+            margin-bottom: 20px;
+        }
+
+        .booking-meta span.confirmed {
+            color: #ff2f6d;
+        }
+
+        .action-btn {
+            background: #f2d2d9;
+            border: 1px solid #ff2f6d;
+            color: #ff2f6d;
+            padding: 8px 22px;
+            font-size: 14px;
+            font-family: 'Epilogue', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #ff2f6d;
+        }
+
+        .booking-image img {
+            width: 330px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* ── Logout ── */
+        .logout-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .logout-btn {
+            background: #ff2f6d;
+            border: none;
+            color: #ffffff;
+            padding: 13px 45px;
+            font-size: 16px;
+            font-family: 'Epilogue', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .logout-btn:hover {
+            opacity: 0.85;
+        }
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+    margin-top: 50px;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* ============================= */
+/* 📱 Tablets (max-width: 992px) */
+/* ============================= */
+@media (max-width: 992px) {
+
+    /* Header */
+    .nav-menu {
+        gap: 40px;
+        margin-right: 20px;
+    }
+
+    .nav-menu a {
+        font-size: 18px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Booking cards stack better */
+    .booking-card {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .booking-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .content-wrapper {
+        padding-left: 40px;
+        padding-right: 20px;
+    }
+
+    /* Footer */
+    .footer-container {
+        gap: 30px;
+    }
+}
+
+
+/* ============================= */
+/* 📱 Mobile (max-width: 768px)  */
+/* ============================= */
+@media (max-width: 768px) {
+
+    /* Header layout */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        margin: 0;
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Profile section */
+    .profile {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile img {
+        width: 75px;
+        height: 75px;
+    }
+
+    /* Content padding */
+    .content-wrapper {
+        padding: 0 20px;
+    }
+
+    /* Booking card text */
+    .booking-info {
+        padding-right: 0;
+    }
+
+    .booking-info h3 {
+        font-size: 18px;
+    }
+
+    .booking-meta {
+        font-size: 12px;
+    }
+
+    /* Footer columns stack */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+/* ============================= */
+/* 📱 Small Mobile (max-width: 480px) */
+/* ============================= */
+@media (max-width: 480px) {
+
+    .nav-menu a {
+        font-size: 16px;
+    }
+
+    .logout-btn {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+
+    .booking-info h3 {
+        font-size: 16px;
+    }
+
+    .booking-id,
+    .booking-meta {
+        font-size: 11px;
+    }
+
+    .footer-copy {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+        <img src="user.jpg" alt="Profile" class="profile-img">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<!-- Profile -->
+ <div class="content-wrapper">
+    <div class="profile">
+        <img src="user.jpg" alt="Sophia Bennett">
+        <div class="profile-info">
+            <h2>Sophia Bennett</h2>
+            <p>sophia.bennett@email.com</p>
+        </div>
+    </div>
+
+    <!-- Tab -->
+    <div class="tab">
+        <span>Upcoming Bookings</span>
+    </div>
+
+    <!-- Booking 1 -->
+    <div class="booking-card">
+        <div class="booking-info">
+            <p class="booking-id">Booking ID: #12345</p>
+            <h3>Haircut & Style</h3>
+            <p class="booking-meta">
+                Date: July 15, 2024 · Time: 2:00 PM · Stylist: Emily Carter · Status: <span class="confirmed">Confirmed</span>
+            </p>
+            <button class="action-btn">Cancel</button>
+        </div>
+        <div class="booking-image">
+            <img src="profile1.jpg" alt="Haircut">
+        </div>
+    </div>
+
+    <!-- Booking 2 -->
+    <div class="booking-card">
+        <div class="booking-info">
+            <p class="booking-id">Booking ID: #67890</p>
+            <h3>Manicure</h3>
+            <p class="booking-meta">
+                Date: July 20, 2024 · Time: 10:00 AM · Stylist: Olivia Davis · Status: <span class="confirmed">Confirmed</span>
+            </p>
+            <button class="action-btn">Reschedule</button>
+        </div>
+        <div class="booking-image">
+            <img src="profile2.jpg" alt="Manicure">
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="logout-wrap">
+        <button class="logout-btn" onclick="window.location.href='Home.html'">Logout</button>
+    </div>
+</div>
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>

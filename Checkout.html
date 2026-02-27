@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* ================= CHECKOUT ================= */
+.checkout-section {
+    padding: 60px 80px;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.checkout-title {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* Membership Plan */
+.membership-heading {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.membership-card {
+    background-color: #4a1f2a;
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin-bottom: 40px;
+}
+
+.membership-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.membership-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #ff6b8a;
+}
+
+.gold-card-img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Payment Method */
+.payment-heading {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.payment-option-box {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 14px 20px;
+    border-radius: 25px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    max-width: 500px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.payment-option-box:hover {
+    background-color: #e0e0e0;
+}
+
+.payment-option-box.selected {
+    background-color: #ff3b75;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Card Form */
+.card-form {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    padding: 20px 25px;
+    max-width: 500px;
+    margin-bottom: 12px;
+    display: none;
+}
+
+.card-form.show {
+    display: block;
+}
+
+.card-form-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.card-form-title span {
+    font-size: 20px;
+}
+
+.card-form input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    outline: none;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.card-form input:focus {
+    border-color: #ff3b75;
+}
+
+.card-form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.card-form-row input {
+    flex: 1;
+}
+
+/* Stripe Text */
+.stripe-text {
+    color: #ff6b8a;
+    font-size: 13px;
+    margin: 20px 0 30px 0;
+}
+
+/* Pay Button */
+.pay-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.pay-btn {
+    background-color: #ff3f73;
+    color: #ffffff;
+    border: none;
+    padding: 16px 70px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+    transition: 0.3s ease;
+}
+
+.pay-btn:hover {
+    background-color: #e73365;
+}
+
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* -------- Tablets (max-width: 1024px) -------- */
+@media (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 40px;
+        margin-right: 20px;
+    }
+
+    .checkout-section {
+        padding: 50px 40px;
+    }
+
+    .membership-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .gold-card-img {
+        width: 100%;
+        height: auto;
+    }
+
+    .payment-option-box,
+    .card-form {
+        max-width: 100%;
+    }
+}
+
+
+/* -------- Mobile (max-width: 768px) -------- */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 25px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Checkout */
+    .checkout-section {
+        padding: 40px 20px;
+    }
+
+    .checkout-title {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .membership-card {
+        padding: 20px;
+    }
+
+    .membership-info h3 {
+        font-size: 16px;
+    }
+
+    .membership-info p {
+        font-size: 12px;
+    }
+
+    .card-form-row {
+        flex-direction: column;
+    }
+
+    .pay-btn {
+        width: 100%;
+        padding: 14px;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-line {
+        margin-top: 50px;
+    }
+}
+
+
+/* -------- Small Mobile (max-width: 480px) -------- */
+@media (max-width: 480px) {
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logout-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .checkout-title {
+        font-size: 20px;
+    }
+
+    .membership-heading,
+    .payment-heading {
+        font-size: 14px;
+    }
+
+    .membership-info h3 {
+        font-size: 15px;
+    }
+
+    .stripe-text {
+        font-size: 12px;
+    }
+
+    .pay-btn {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+       <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<section class="checkout-section">
+
+    <div class="checkout-title">Checkout</div>
+
+    <!-- Membership Plan -->
+    <div class="membership-heading">Membership Plan</div>
+    <div class="membership-card">
+        <div class="membership-info">
+            <h3>Gold Membership</h3>
+            <p>Your membership grants you exclusive access to all services</p>
+        </div>
+        <img src="creditcard.jpg" alt="Gold Membership Card" class="gold-card-img">
+    </div>
+
+    <!-- Payment Method -->
+    <div class="payment-heading">Payment Method</div>
+
+    <!-- Credit / Debit Card Option -->
+    <div class="payment-option-box" id="cardOption" onclick="toggleCardForm()">
+        Credit / Debit Card
+    </div>
+
+    <!-- Card Form -->
+    <div class="card-form" id="cardForm">
+        <div class="card-form-title">
+            <span>💳</span> Credit / Debit Card
+        </div>
+        <input type="text" placeholder="Card Number" maxlength="19" oninput="formatCard(this)" onclick="if(!this.value) this.value='1234 5678 9874 5263'">
+        <input type="text" placeholder="Cardholder Name" onclick="if(!this.value) this.value='John Doe'">
+    <div class="card-form-row">
+    <input type="text" placeholder="Expiry Date (MM/YY)" maxlength="5" oninput="formatExpiry(this)" onclick="if(!this.value) this.value='12/27'">
+    <input type="text" placeholder="CVV" maxlength="4" onclick="if(!this.value) this.value='1234'">
+    </div>
+    </div>
+
+    <!-- UPI Payment Option -->
+    <div class="payment-option-box" id="upiOption" onclick="selectUPI()">
+        UPI Payment
+    </div>
+
+    <div class="stripe-text">Secure payment powered by Stripe</div>
+
+    <div class="pay-btn-wrapper">
+        <button class="pay-btn" onclick="showModal()">Pay & Activate Membership</button>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<!-- Membership Activated Modal -->
+<div id="membershipModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:#3a1520; border:2px solid #ff2f6d; border-radius:16px; padding:50px 60px; max-width:700px; width:90%; text-align:center; position:relative;">
+        
+        <h2 style="color:#ffffff; font-size:28px; font-weight:700; margin-bottom:15px;">Membership Activated</h2>
+        <p style="color:#cccccc; font-size:15px; margin-bottom:40px;">Your membership is now active and ready to use. Enjoy the benefits!</p>
+
+        <hr style="border:none; border-top:1px solid #666; margin-bottom:25px;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="text-align:left;">
+                <p style="color:#ff4d79; font-size:13px; margin:0 0 5px 0;">Membership ID</p>
+                <p style="color:#ffffff; font-size:15px; font-weight:600; margin:0;">#1234567890</p>
+            </div>
+            <div style="text-align:left;">
+                <p style="color:#ff4d79; font-size:13px; margin:0 0 5px 0;">Valid Until</p>
+                <p style="color:#ffffff; font-size:15px; font-weight:600; margin:0;">December 31, 2024</p>
+            </div>
+            <button onclick="window.location.href='Home.html'" style="background:#ff3f73; color:#fff; border:none; padding:14px 30px; border-radius:25px; font-size:15px; font-weight:600; cursor:pointer;">Go to Home</button>
+        </div>
+
+    </div>
+</div>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+
+let cardOpen = false;
+
+function toggleCardForm() {
+    const cardOption = document.getElementById('cardOption');
+    const cardForm = document.getElementById('cardForm');
+    const upiOption = document.getElementById('upiOption');
+
+    upiOption.classList.remove('selected');
+
+    if (cardOpen) {
+        cardOption.classList.remove('selected');
+        cardForm.classList.remove('show');
+        cardOpen = false;
+    } else {
+        cardOption.classList.add('selected');
+        cardForm.classList.add('show');
+        cardOpen = true;
+    }
+}
+
+function selectUPI() {
+    const upiOption = document.getElementById('upiOption');
+    const cardOption = document.getElementById('cardOption');
+    const cardForm = document.getElementById('cardForm');
+
+    upiOption.classList.toggle('selected');
+    cardOption.classList.remove('selected');
+    cardForm.classList.remove('show');
+    cardOpen = false;
+}
+function formatCard(input) {
+    let value = input.value.replace(/\D/g, '').substring(0, 16);
+    input.value = value.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, '').substring(0, 4);
+    if (value.length >= 2) value = value.substring(0, 2) + '/' + value.substring(2);
+    input.value = value;
+}
+
+function showModal() {
+    const cardOpen = document.getElementById('cardForm').classList.contains('show');
+
+    if (cardOpen) {
+        const cardNumber = document.querySelectorAll('.card-form input')[0].value.trim();
+        const cardName = document.querySelectorAll('.card-form input')[1].value.trim();
+        const expiry = document.querySelectorAll('.card-form input')[2].value.trim();
+        const cvv = document.querySelectorAll('.card-form input')[3].value.trim();
+
+        if (!cardNumber) {
+            alert('Please enter your Card Number!');
+            return;
+        }
+        if (!cardName) {
+            alert('Please enter the Cardholder Name!');
+            return;
+        }
+        if (!expiry) {
+            alert('Please enter the Expiry Date!');
+            return;
+        }
+        if (!cvv) {
+            alert('Please enter the CVV!');
+            return;
+        }
+    } else {
+        alert('Please select a Payment Method!');
+        return;
+    }
+
+    document.getElementById('membershipModal').style.display = 'flex';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booked Page</title>
+ <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* APPOINTMENT */
+.success-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+  }
+
+  .title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #ffffff;
+  }
+  .checkmark-circle {
+  width: 300px;
+  height: 300px;
+  background: #27c17e;
+  position: relative;
+  margin-bottom: 40px;
+
+  clip-path: polygon(
+    50% 0%, 60% 10%, 75% 5%, 80% 20%, 95% 25%, 90% 40%,
+    100% 50%, 90% 60%, 95% 75%, 80% 80%, 75% 95%, 60% 90%,
+    50% 100%, 40% 90%, 25% 95%, 20% 80%, 5% 75%, 10% 60%,
+    0% 50%, 10% 40%, 5% 25%, 20% 20%, 25% 5%, 40% 10%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+  .checkmark {
+    font-size: 120px;
+    color: #ffffff;
+  }
+
+  .description {
+    font-size: 14px;
+    color: #dddddd;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .details-container {
+    width: 70%;
+    max-width: 800px;
+  }
+
+  .details-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .details-row:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .details-left,
+  .details-right {
+    width: 48%;
+  }
+
+  .label {
+    font-size: 13px;
+    color: #ff4d79;
+    margin-bottom: 6px;
+  }
+
+  .value {
+    font-size: 14px;
+    color: #ffffff;
+  }
+
+  .button-group {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .btn-primary {
+    background-color: #ff3f73;
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary {
+    background-color: #d9d9d9;
+    color: #333333;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+  }
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+    margin-top: 50px;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* -------- Tablets (max-width: 1024px) -------- */
+@media (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 40px;
+        margin-right: 20px;
+    }
+
+    .details-container {
+        width: 90%;
+    }
+
+    .checkmark-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .checkmark {
+        font-size: 90px;
+    }
+}
+
+
+/* -------- Mobile (max-width: 768px) -------- */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 25px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Success Section */
+    .title {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .checkmark-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .checkmark {
+        font-size: 70px;
+    }
+
+    .details-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .details-left,
+    .details-right {
+        width: 100%;
+    }
+
+    .button-group {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 80%;
+        text-align: center;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-line {
+        margin-top: 40px;
+    }
+}
+
+
+/* -------- Small Mobile (max-width: 480px) -------- */
+@media (max-width: 480px) {
+
+    .title {
+        font-size: 18px;
+    }
+
+    .description {
+        font-size: 13px;
+        padding: 0 15px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logout-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+        <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<!-- APPOINTMENT -->
+ <section class="success-section">
+  <div class="title">Appointment Booked Successfully</div>
+
+  <div class="checkmark-circle">
+    <div class="checkmark">✓</div>
+  </div>
+
+  <div class="description">
+    Your appointment has been successfully booked. Here are the details:
+  </div>
+
+  <div class="details-container">
+    <div class="details-row">
+      <div class="details-left">
+        <div class="label">Booking ID</div>
+        <div class="value">#123456</div>
+      </div>
+      <div class="details-right">
+        <div class="label">Service</div>
+        <div class="value">Haircut & Style</div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-left">
+        <div class="label">Stylist</div>
+        <div class="value">Ava Harper</div>
+      </div>
+      <div class="details-right">
+        <div class="label">Date & Time</div>
+        <div class="value">July 20, 2024, 2:00 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="button-group">
+    <a href="#" class="btn-primary">View My Bookings</a>
+    <a href="index.html" class="btn-secondary">Back to Home</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>

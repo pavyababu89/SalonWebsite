@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylist Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Epilogue', sans-serif;
+    background-color: #4a1f2a;
+}
+
+/* ================= HEADER ================= */
+
+.salon-header {
+    background-color: #4a1f2a;
+    border: 3px solid #e8306e;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 18px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 45px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 80px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a.active {
+    color: #ff2f6d;
+}
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #ff2f6d;
+    bottom: -6px;
+    left: 0;
+    border-radius: 5px;
+}
+/* User Area */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff2f6d;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #ff2f6d;
+    color: #ff2f6d;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ff2f6d;
+    color: #fff;
+}
+/* STYLIST */
+ .stylist-section {
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 900px;
+  }
+
+  .title {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: #d9a8b3;
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .card-info h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #222;
+  }
+
+  .card-info p {
+    margin: 6px 0 15px 0;
+    font-size: 14px;
+    color: #a33b57;
+  }
+
+  .select-btn {
+    background-color: #5b1f2a;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .select-btn:hover {
+    background-color: #7a2a3a;
+  }
+
+  .card img {
+    width: 280px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .continue-wrapper {
+    text-align: right;
+    margin-top: 10px;
+  }
+
+  .continue-btn {
+    background-color: #ff3f73;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .continue-btn:hover {
+    background-color: #e73365;
+  }
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    padding: 60px 40px 30px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Columns */
+.footer-col {
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.footer-col p {
+    margin: 12px 0;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-col p:hover {
+    color: #ff2f6d;
+}
+/* Footer Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2f6d;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 200px;   /* adjust size if needed */
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons i {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons i:hover {
+    color: #ff2f6d;
+}
+
+/* Divider Line */
+.footer-line {
+    height: 1px;
+    background: whitesmoke;
+    margin: 40px 0 20px;
+    margin-top: 100px;
+}
+
+/* Copyright */
+.footer-copy {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+
+}
+/* ================================= */
+/* 📱 Tablets (max-width: 992px) */
+/* ================================= */
+@media (max-width: 992px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .card img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .continue-wrapper {
+        text-align: center;
+    }
+}
+
+
+/* ================================= */
+/* 📱 Mobile (max-width: 768px) */
+/* ================================= */
+@media (max-width: 768px) {
+
+    /* Header stacks */
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        margin: 0;
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-area {
+        justify-content: center;
+    }
+
+    /* Stylist section */
+    .stylist-section {
+        padding: 40px 20px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card-info h3 {
+        font-size: 16px;
+    }
+
+    .card-info p {
+        font-size: 13px;
+    }
+
+    .select-btn {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Footer stacks */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+/* ================================= */
+/* 📱 Small Mobile (max-width: 480px) */
+/* ================================= */
+@media (max-width: 480px) {
+
+    .nav-menu a {
+        font-size: 16px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .card img {
+        height: 180px;
+    }
+
+    .footer-copy {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="salon-header">
+<div class="header-container">
+
+    <div>
+        <img src="logo.png" alt="Luxe Salon Logo" class="header-logo">
+    </div>
+
+    <nav class="nav-menu">
+        <a href="Home.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Membership.html">Membership</a>
+    </nav>
+
+    <!-- Logged In State -->
+    <div class="user-area">
+       <a href="Sophia.html">
+            <img src="user.jpg" alt="Profile" class="profile-img">
+        </a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+</header>
+
+<!-- STYLIST SECTION -->
+ <section class="stylist-section">
+  <div class="container">
+    <div class="title">Select a Stylist</div>
+    <div class="subtitle">Choose a stylist that best fits your needs and preferences.</div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3>Ava Harper</h3>
+        <p>Specialty: Hair Coloring</p>
+        <button class="select-btn" data-name="Ava Harper" onclick="selectStylist(this)">Select</button>
+      </div>
+      <img src="s1.jpg" alt="Ava Harper">
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3>Ethan Bennett</h3>
+        <p>Specialty: Hair Cutting</p>
+       <button class="select-btn" data-name="Ethan Bennett" onclick="selectStylist(this)">Select</button>
+      </div>
+      <img src="s2.jpg" alt="Ethan Bennett">
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3>Olivia Carter</h3>
+        <p>Specialty: Hair Styling</p>
+        <button class="select-btn" data-name="Olivia Carter" onclick="selectStylist(this)">Select</button>
+      </div>
+      <img src="s3.jpg" alt="Olivia Carter">
+    </div>
+
+    <div class="continue-wrapper">
+      <button class="continue-btn" onclick="continueBooking()">Continue with Selected Stylist</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col brand-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Luxe Salon Logo" class="logo-img">
+            </div>
+
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="twitter"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>Terms & Policies</h3>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Home</h3>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>(+234) 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-line"></div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+        Copyright, Luxe Salon 2022. All rights reserved.
+    </p>
+</footer>
+<script>
+function logout() {
+    window.location.href = "Home.html";
+}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+    let selectedStylist = null;
+
+    function selectStylist(btn) {
+        // Remove active highlight from all buttons
+        document.querySelectorAll('.select-btn').forEach(b => {
+            b.style.backgroundColor = '#5b1f2a';
+            b.textContent = 'Select';
+        });
+
+        // Highlight selected button
+        btn.style.backgroundColor = '#ff3f73';
+        btn.textContent = 'Selected ✓';
+
+        // Save name
+        selectedStylist = btn.getAttribute('data-name');
+    }
+
+    function continueBooking() {
+        if (!selectedStylist) {
+            alert('Please select a stylist first!');
+            return;
+        }
+        localStorage.setItem('selectedStylist', selectedStylist);
+        window.location.href = 'Booking.html';
+    }
+</script>
+</body>
+</html>
